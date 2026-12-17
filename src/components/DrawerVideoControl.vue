@@ -25,6 +25,10 @@
         <span v-else>-</span>
       </div>
     </div>
+    <div class="q-px-md q-pb-sm">
+      <FpsControl />
+      <div class="text-caption text-grey-7 q-pt-xs">Default: {{ DEFAULT_FPS }} fps</div>
+    </div>
     <div class="q-px-md q-pb-md">
       <q-btn-group
         spread
@@ -59,9 +63,11 @@
 <script setup>
 import { storeToRefs } from 'pinia'
 
+import FpsControl from '~/components/FpsControl.vue'
 import { useVideo } from '~/hooks/video.js'
 import utils from '~/libs/utils.js'
 import { useAnnotationStore } from '~/store/annotation.js'
+import { DEFAULT_FPS } from '~/store/preference.js'
 
 const annotationStore = useAnnotationStore()
 const { video } = storeToRefs(annotationStore)

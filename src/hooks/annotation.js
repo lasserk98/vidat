@@ -5,8 +5,10 @@ import utils from '~/libs/utils.js'
 import { useAnnotationStore } from '~/store/annotation.js'
 import { useConfigurationStore } from '~/store/configuration.js'
 import { useMainStore } from '~/store/index.js'
+import { usePreferenceStore } from '~/store/preference.js'
 
 export const useAnnotation = () => {
+  const preferenceStore = usePreferenceStore()
   const configurationStore = useConfigurationStore()
   const annotationStore = useAnnotationStore()
   const mainStore = useMainStore()
@@ -18,6 +20,14 @@ export const useAnnotation = () => {
       if (version !== PACKAGE_VERSION) {
         utils.notify(
           'Version mismatch, weird stuff is likely to happen! ' + version + ' != ' + PACKAGE_VERSION,
+          'warning'
+        )
+      }
+      // fps: the annotation's own fps wins, but tell the user when it differs from the preference
+      const annotationFps = annotation?.video?.fps
+      if (annotationFps && annotationFps !== preferenceStore.defaultFps) {
+        utils.notify(
+          `This annotation uses ${annotationFps} fps (current default: ${preferenceStore.defaultFps} fps). The annotation's fps is kept.`,
           'warning'
         )
       }

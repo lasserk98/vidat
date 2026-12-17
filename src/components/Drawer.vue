@@ -12,6 +12,8 @@
       <q-list class="full-height">
         <DrawerVideoControl />
         <q-separator />
+        <DrawerConfigurationControl />
+        <q-separator />
         <DrawerAnnotationControl />
         <q-separator />
         <q-item
@@ -46,6 +48,7 @@ import { useAnnotationStore } from '~/store/annotation.js'
 import { useMainStore } from '~/store/index.js'
 
 import DrawerAnnotationControl from './DrawerAnnotationControl.vue'
+import DrawerConfigurationControl from './DrawerConfigurationControl.vue'
 import DrawerVideoControl from './DrawerVideoControl.vue'
 
 const menuList = [

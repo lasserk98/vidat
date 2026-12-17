@@ -17,9 +17,9 @@
     />
     <div class="text-h4">Vidat</div>
     <VersionBadge />
-    <q-btn-group
+    <div
+      class="row justify-center q-gutter-sm"
       style="padding-top: 30px"
-      flat
     >
       <q-btn
         outline
@@ -35,7 +35,22 @@
         label="load annotation"
         @click="handleLoad"
       />
-    </q-btn-group>
+      <q-btn
+        outline
+        icon="tune"
+        color="primary"
+        label="load configuration"
+        @click="handleLoadConfig"
+      />
+      <FpsControl />
+    </div>
+    <div
+      class="text-caption text-grey-7 text-center q-pt-md"
+      style="max-width: 460px"
+    >
+      A configuration defines labels and skeletons. An annotation file already contains its own configuration and
+      replaces any configuration loaded before it. Usually all videos use {{ DEFAULT_FPS }} fps by default.
+    </div>
     <div style="padding: 20px 0">
       <a
         class="text-body1"
@@ -67,10 +82,14 @@
 </template>
 
 <script setup>
+import FpsControl from '~/components/FpsControl.vue'
 import VersionBadge from '~/components/VersionBadge.vue'
 import { useAnnotation } from '~/hooks/annotation.js'
+import { useConfiguration } from '~/hooks/configuration.js'
 import { useVideo } from '~/hooks/video.js'
+import { DEFAULT_FPS } from '~/store/preference.js'
 
 const { handleOpen } = useVideo()
 const { handleLoad } = useAnnotation()
+const { handleLoad: handleLoadConfig } = useConfiguration()
 </script>
